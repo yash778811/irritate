@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="cc06d55d-a53e-4a14-a4f3-875d145eeb34" >
+		<http:listener-connection host="0.0.0.0" port="${port}" />
+	</http:listener-config>
+	<configuration-properties doc:name="Configuration properties" doc:id="8ec722dd-94b7-4231-abbb-9d032c9ae759" file="my.properties" />
+	<flow name="yashFlow" doc:id="ec824e98-b4c0-4f11-898a-570d89736bb4" >
+		<http:listener doc:name="Listener" doc:id="bb39908b-66aa-4df2-8bc4-46fcec0c60c4" config-ref="HTTP_Listener_config" path="${path}"/>
+		<logger level="INFO" doc:name="Logger" doc:id="c01e9d1d-6799-4d82-b3d9-4593c02b6f7a" message="#[payload]"/>
+		<ee:transform doc:name="Transform Message" doc:id="30494ea5-64da-47aa-b8d3-e688235a6233" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/xml
+---
+payload]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="aa1a1502-29b0-4248-9d73-b216bbbdf65c" message="#[payload]"/>
+	</flow>
+</mule>
